@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="zh-CN" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f5">
+  <title>QUAN / 全振烽 · 2026 视觉设计作品集</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 10a14 14 0 100 28h17v-7h-5A14 14 0 0020 10M20 18a6 6 0 110 12 6 6 0 110-12' fill-rule='evenodd'/%3E%3Cpath d='M16 7l8-4' stroke='%23665bff' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preload" href="./cover-v2.jpg" as="image">
+<style>
+@font-face{font-family:QuanBold;src:url(./hello.woff2) format("woff2");font-display:swap}
+@font-face{font-family:QuanLight;src:url(./welcome.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LanMedium;src:url(./medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LanThin;src:url(./light.woff2) format("woff2");font-display:swap}
+:root{
+  --accent:#665bff;
+  --ink:#161616;
+  --out:cubic-bezier(.19,1,.22,1);
+  /* The original artboard is 1920 x 1080. Header and stage share the same scale. */
+  --u:min(100vw / 1920,100svh / 1080);
+  --dot-step:clamp(14px,24.2 * var(--u),34px);
+  --dot-size:clamp(1.15px,2 * var(--u),2.8px);
+  --nav-h:max(46px,85 * var(--u));
+  --book:min(31.77vw,56.48svh);
+  --cx:49.04vw;
+  --cy:57.315svh;
+  --grid:calc(var(--book) / 610);
+  --video-width:min(80vw,142.22222dvh);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --nav-top:max(5svh,var(--safe-top) + 14px);
+}
+/* Reserve room for the camera in full-height phone webviews that report zero insets. */
+@media(max-width:500px) and (max-aspect-ratio:1/2){
+  :root{--safe-top:max(58px,env(safe-area-inset-top,0px))}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-aspect-ratio:2/1){
+  :root{--safe-side:max(58px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+}
+*{box-sizing:border-box;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:#f5f5f5}
+body{overflow:hidden;overscroll-behavior:none}
+a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button{appearance:none;-webkit-appearance:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+img,svg{display:block}
+[hidden]{display:none!important}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#home{position:relative;width:100vw;height:100svh;user-select:none;background:#f5f5f5}
+header{position:absolute;left:49.375%;top:max(calc(62 * var(--u)),env(safe-area-inset-top));transform:translateX(-50%);width:min(81%,1550 * var(--u));height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;z-index:5;font:normal max(15px,28 * var(--u))/1 LanMedium,"PingFang SC",sans-serif}
+header button{letter-spacing:.04em}
+.brand{width:max(72px,133 * var(--u));transform:translateY(3%);transition:transform .35s var(--out)}
+.brand img{display:block;width:100%;height:auto}
+nav{position:absolute;left:50.15%;transform:translateX(-50%);height:100%;width:max(310px,608 * var(--u));display:flex;align-items:center;justify-content:center;gap:max(4px,14 * var(--u));border-radius:999px;background:white;box-shadow:0 calc(35 * var(--u)) calc(48 * var(--u)) calc(-8 * var(--u)) #99ffcf42}
+nav button{height:82%;width:35%;border-radius:999px;transition:background-color .25s,transform .28s var(--out)}
+.contact{position:relative;height:100%;width:max(118px,260 * var(--u))}
+#contact{width:100%;height:100%;border-radius:999px;background:black;color:white;transition:color .25s,background .25s,transform .3s var(--out)}
+#contact[aria-expanded=true]{background:#242424}
+@media(hover:hover){
+}
+nav button:active,#contact:active{transform:scale(.955)}
+#details{position:absolute;right:0;top:calc(100% + 11px);width:clamp(238px,100%,320px);padding:16px 16px 8px;border-radius:28px;background:#fff;box-shadow:0 20px 70px #28252423,0 4px 16px #2221;transform-origin:80% 0;transform:translateY(-16px) scale(.92);opacity:0;visibility:hidden;transition:opacity .18s,transform .29s var(--out),visibility .29s;font:normal 14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#details:not([inert]){visibility:visible;transform:none;opacity:1;transition:opacity .22s,transform .44s var(--out)}
+.wechat img{width:94%;height:auto;margin:0 auto}
+.wechat p{color:#696970;font-size:14px;text-align:center;margin:2px auto 15px}
+.number{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ececee;padding:6px 0 0 9px}
+.number a{font:600 18px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.01em}
+#copy-phone{display:grid;place-items:center;width:40px;height:40px;border-radius:100%}
+#copy-phone:hover{background:#efeff2}
+#copy-phone .icon{width:19px}
+#copy-note{position:absolute;right:12px;bottom:53px;padding:.45em .8em;background:#171717;border-radius:10px;color:white;font-size:13px}
+#copy-note:empty{display:none}
+.greeting{position:absolute;left:51.24vw;top:calc(var(--cy) - 375 * var(--u));width:calc(1312 * var(--u));transform:translateX(-50%);font-weight:400;pointer-events:none}
+.greeting svg{width:100%;height:auto;overflow:visible;fill:var(--ink)}
+.greeting .narrow{display:none}
+.hello{font:84px QuanBold,sans-serif;letter-spacing:-.02em}
+.welcome{font:75px QuanLight,sans-serif;letter-spacing:-.02em}
+footer{position:absolute;left:0;bottom:max(9.1svh,env(safe-area-inset-bottom));width:100%;text-align:center;font:400 max(11px,17 * var(--u))/1.3 LanMedium,sans-serif;letter-spacing:.04em;color:#7c7c7c}
+
+/* The hit area never tilts. The physical layers share a perspective space. */
+#open-film,.stage{position:absolute;left:var(--cx);top:var(--cy);width:var(--book);aspect-ratio:610 / 440;transform:translate(-50%,-50%)}
+#open-film{border-radius:8%;outline-offset:12px;z-index:1}
+#open-film:focus-visible{outline:2px dashed var(--accent)}
+#theatre{position:fixed;inset:0;pointer-events:none;user-select:none;z-index:2}
+#shade{position:absolute;inset:0;background:rgba(13,13,16,.88);opacity:0;-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+#theatre.active{pointer-events:auto;z-index:10}
+.stage{perspective:calc(var(--book) * 2.7);pointer-events:none}
+.rig,.spine,.hinge,.plate,.shadow{position:absolute;width:100%;height:100%;inset:0}
+.rig,.spine,.hinge{transform-style:preserve-3d}
+.rig,.hinge,.sheet{will-change:transform}
+.rig{transform-origin:50% 56%}
+.shadow{inset:auto 2% -6% 2%;width:96%;height:67%;background:#301c1140;filter:blur(calc(30 * var(--grid)));border-radius:10%;transform:rotate(-2deg)}
+.back{transform:translateZ(calc(-21 * var(--grid)))}
+.hinge{transform-origin:50% 97.2%;transform:translateZ(calc(4 * var(--grid)))}
+.plate{overflow:visible}
+.cover{filter:drop-shadow(0 1px .45px #5b371e4d)}
+.metal{transform:translateZ(calc(7 * var(--grid)));filter:drop-shadow(1.3px 1.8px 1.1px #260f004f)}
+#glint{opacity:.3}
+#play-hint,#center-play{display:grid;place-items:center;width:clamp(44px,3.8vw,72px);aspect-ratio:1;border-radius:100%;background:rgba(14,14,14,.89);color:white;box-shadow:0 5px 20px #13131324}
+#play-hint{position:fixed;top:0;left:0;z-index:12;pointer-events:none;opacity:0;scale:.5;transition:opacity .18s,scale .28s var(--out);will-change:transform}
+#play-hint.visible{opacity:1;scale:1}
+#play-hint .icon,#center-play .icon{width:42%;height:42%}
+@media(pointer:fine){#open-film{cursor:none}}
+
+/* One sheet, from the folder's pocket all the way to the player. */
+.sheet{position:absolute;top:50%;left:50%;width:var(--video-width);aspect-ratio:16 / 9;transform-origin:50% 50%;transform:translate(-50%,-50%) rotate(-2.15deg) scale(.36);background:#f6f5f1;box-shadow:0 0 0 1px #cac9c7;isolation:isolate;overflow:hidden}
+#screen{position:absolute;inset:0;background:#f1f0ed;opacity:1;cursor:pointer;color:white}
+#screen:not([inert]){pointer-events:auto}
+#screen video{opacity:1;width:100%;height:100%;display:block;object-fit:contain}
+#screen:fullscreen,#screen:-webkit-full-screen{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto}
+#screen::backdrop{background:#000}
+#close-film{position:absolute;right:calc(var(--safe-side) + clamp(14px,2.2vw,56px));top:calc(var(--safe-top) + clamp(14px,2.2vw,56px));display:grid;place-items:center;width:clamp(42px,3vw,58px);aspect-ratio:1;color:#fff;border-radius:50%;background:#ffffff1c;opacity:0;visibility:hidden;transform:scale(.8);transition:background-color .25s,opacity .2s,transform .35s var(--out),visibility .2s}
+.active #close-film{visibility:visible;opacity:1;transform:none}
+#close-film:hover{background:#ffffff40}
+#center-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+#screen.paused #center-play{opacity:1;visibility:visible}
+.controls{position:absolute;bottom:0;left:0;right:0;padding:clamp(22px,4vw,68px) clamp(8px,1.3vw,24px) clamp(5px,1vw,22px);display:flex;align-items:center;gap:clamp(4px,1vw,22px);background:linear-gradient(transparent,#000b);transition:opacity .3s;cursor:auto}
+.controls button{width:clamp(32px,3vw,45px);height:38px;display:grid;place-items:center;border-radius:50%}
+.controls button:hover{background:#ffffff21}
+.controls button:focus-visible,#center-play:focus-visible,#close-film:focus-visible{outline-color:white;outline-offset:0}
+.timer{font-size:clamp(12px,.98vw,18px);font-variant-numeric:tabular-nums;display:flex;gap:.4em;align-items:center}
+.timer span,.timer #total{opacity:.68}
+#seek{min-width:0;flex:1;cursor:pointer;appearance:none;height:26px;background:linear-gradient(to right,#fff var(--played,0%),#ffffff50 var(--played,0%)) center / 100% 3px no-repeat;border:0;border-radius:2px}
+#seek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:100%;background:white;box-shadow:0 1px 5px #0003}
+#seek::-moz-range-thumb{border:0;border-radius:100%;background:#fff;width:12px;height:12px}
+#screen.quiet:not(.paused):not(:focus-within){cursor:none}
+#screen.quiet:not(.paused) .controls:not(:focus-within){opacity:0;pointer-events:none}
+#media-error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 20px;border-radius:32px;background:#fff;color:black}
+@media(max-aspect-ratio: 3/2){
+  :root{--u:min(100vw / 1630,100svh / 1080);--book:min(38vw,49svh);--cx:49.4vw;--cy:57.8svh}
+  header{top:6svh;width:87%;left:50%}
+  .greeting{left:50%;top:calc(var(--cy) - var(--book) * .79)}
+  footer{bottom:7.8svh}
+}
+@media(max-aspect-ratio: 6/5){
+  :root{--book:min(46vw,48svh);--cy:59svh}
+  .greeting{top:calc(var(--cy) - var(--book) * .8)}
+}
+@media(max-width:800px){
+  :root{--nav-h:clamp(36px,6.5vw,47px)}
+  header{width:91%;left:50%;font-size:clamp(13px,2.18vw,17px)}
+  nav{width:44%;gap:3%}
+  nav button{width:42%;letter-spacing:0}
+  .brand{width:clamp(56px,12vw,74px)}
+  .contact{width:22%;max-width:116px}
+  #details{width:224px;border-radius:24px}
+}
+@media(max-aspect-ratio: 10/11), (max-width:640px) and (orientation:portrait){
+  :root{--cy:61.7svh;--cx:50vw;--book:min(75vw,46svh);--nav-h:clamp(41px,7vw,60px);--dot-step:clamp(15px,2.7vw,20px)}
+  header{top:var(--nav-top);width:90%;left:50%;font-size:clamp(14px,2.7vw,20px)}
+  .brand{width:clamp(58px,14vw,104px)}
+  .contact{width:22.5%;max-width:158px}
+  nav{width:46%;gap:0;box-shadow:0 14px 25px -6px #94fcc94f}
+  nav button{width:48%}
+  nav button:first-child{width:43%}
+  .greeting{width:min(88vw,75svh);top:calc(var(--cy) - .39 * var(--book) - min(38vw,32.5svh) - 1.5svh)}
+  .greeting .wide{display:none}
+  .greeting .narrow{display:block}
+  .narrow .hello{font-size:101px}
+  .narrow .welcome{font-size:69px}
+  footer{bottom:max(7.3svh,var(--safe-bottom) + 10px);font-size:clamp(11px,1.8vw,15px)}
+}
+@media(max-width:380px){header{font-size:13px;width:94%}.brand{width:52px}nav{width:48%}#contact{letter-spacing:0}}
+@media(max-height:570px) and (orientation:landscape){
+  :root{--nav-h:clamp(30px,9svh,44px);--book:48svh;--u:min(100vw / 1640,100svh / 1080)}
+  header{top:max(5svh,var(--safe-top) + 8px);width:min(87%,100vw - 2 * (var(--safe-side) + 14px));left:50%;font-size:clamp(12px,3.4svh,16px)}
+  nav{width:min(43%,285px);gap:2%}
+  nav button{width:42%}
+  .brand{width:clamp(48px,16svh,80px)}
+  .contact{width:clamp(86px,18vw,124px)}
+  #details{width:206px;padding:6px 12px 5px;max-height:calc(95svh - var(--nav-h) - var(--safe-bottom) - 19px);overflow:auto}
+  .number{padding-left:2px}
+  .number a{font-size:16px;white-space:nowrap}
+  .wechat img{width:min(100%,45svh)}
+  .wechat p{margin-bottom:6px}
+  .greeting{top:calc(var(--cy) - 375 * var(--u))}
+  footer{bottom:max(6svh,var(--safe-bottom) + 4px);font-size:10px}
+}
+@media(max-width:670px){
+  :root{--video-width:min(94vw,142.22dvh)}
+  .timer span,#total{display:none}
+  .controls{gap:1px}
+  .controls .icon{width:18px;height:18px}
+  #seek{margin:0 5px 0 10px}
+}
+@media(orientation:landscape) and (max-height:570px){
+  :root{--video-width:min(142.22dvh,100vw - 2 * (var(--safe-side) + 68px))}
+  #screen:fullscreen .controls,#screen:-webkit-full-screen .controls{
+    padding-inline:calc(var(--safe-side) + 8px);
+    padding-bottom:calc(var(--safe-bottom) + 5px)
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+  #play-hint{display:none}
+  #open-film{cursor:pointer}
+}
+
+/* White prelude */
+#loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:white;color:#090909;transition:opacity .32s ease;user-select:none}
+#loader svg{width:clamp(94px,8vw,144px);overflow:visible}
+#loader span{position:absolute;top:calc(50% + clamp(62px,5vw,95px));font:500 clamp(14px,1vw,19px)/1.15 'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#loader.done{opacity:0;pointer-events:none}
+#dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.loading :is(.fall,.shadow,.tag,.greeting){visibility:hidden}
+.fall{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 98%}
+.greeting{transform:translate(-50%,max(-3.4svh,-36px))}
+.greeting svg > text{opacity:0;transition:opacity .54s ease-in-out}
+.greeting svg > .subline{transition:opacity .78s ease .54s}
+.introduced .greeting svg > text{opacity:1}
+
+/* Logo — the static UAN and the Q share exactly the original alignment. */
+.brand{position:relative;transform:none}
+.uan{clip-path:inset(0 0 0 26.8%)}
+.brand .q{position:absolute;top:0;left:0;clip-path:inset(21% 73.2% 0 0);transform-origin:13% 100%;transition:transform .2s}
+.accent{position:absolute;display:block;left:13.3%;top:10%;width:10.2%;height:11%;background:#655eff;transform:translate(-50%,-50%) rotate(-22deg);transition:width .18s,height .18s,transform .2s;border-radius:100px}
+.brand:is(:hover,:focus-visible) .accent{width:6.8%;height:22.2%;transform:translate(-50%,-50%);animation:dribble .76s .13s infinite}
+.brand:is(:hover,:focus-visible) .q{animation:compress .76s .13s infinite}
+@keyframes dribble{
+  0%,100%{translate:0 0;scale:1 1;animation-timing-function:cubic-bezier(.23,.59,.46,1)}
+  45%{translate:0 -298%;scale:1 1;animation-timing-function:cubic-bezier(.55,0,.84,.53)}
+  87%{translate:0 -3%;scale:.98 1.05;animation-timing-function:ease-out}
+  93%{translate:0 58%;scale:1.09 .87}
+}
+@keyframes compress{
+  0%,77%,86%,100%{transform:scale(1)}
+  7%{transform:scale(.99,1.035)}
+  93%{transform:scale(1.045,.82)}
+}
+nav button,#contact{transition:-webkit-text-stroke-width .18s,transform .25s,background-color .22s,scale .26s var(--out)}
+nav button:is(:hover,:focus-visible){background:#f2f2f3;scale:1.055}
+:is(nav button,#contact):is(:hover,:focus-visible){-webkit-text-stroke:.041em currentColor}
+#home .tag{position:absolute;opacity:1;pointer-events:none;user-select:none;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);font:500 clamp(13px,24 * var(--u),34px)/1 'Helvetica Neue',Arial,sans-serif;color:white;filter:drop-shadow(0 .11em .025em #361e0c47);transition:opacity .28s}
+.tag span{padding:.21em .4em .24em;letter-spacing:.025em;border-radius:4em;background:linear-gradient(125deg,#ffffff22,transparent 55%),var(--tag);border:.09em solid white;box-shadow:inset 0 0 0 .055em #4527003d,inset 0 .1em .16em #ffffff4f;white-space:nowrap}
+.tag.look{left:21.05%;top:67.7%;--tag:#6a4ec2}
+.tag.click{left:76.9%;top:47.87%;--tag:#ee7900}
+.tag.click span{padding:.44em .37em}
+.tag svg{position:absolute;left:50%;top:50%;width:1.39em;height:1.39em;overflow:visible;stroke:white;stroke-width:2;stroke-linejoin:round;fill:var(--tag)}
+#home.previewing .tag{opacity:.6}
+#home[inert] .tag{opacity:0}
+.work{position:absolute;left:50%;top:50%;width:90%;aspect-ratio:16/9;padding:1.5%;background:#fcfbf9;border:1px solid #ded8d2;box-shadow:0 2px 9px #38230333;border-radius:2px;overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover}
+.sheet > .work{inset:0;width:100%;height:100%;border:0;padding:1.65%;box-shadow:none}
+.sheet > .work img{object-position:top center}
+.loose{transform-box:view-box;will-change:transform}
+.photo{transform-origin:20.4% 16.2%}
+.note{transform-origin:71% 39.6%}
+#screen[inert] :is(.controls,#center-play,#media-error){display:none}
+#screen.quiet .controls:not(:focus-within){opacity:0;pointer-events:none}
+#screen video{background:#f1efec}
+@media(max-aspect-ratio:3/2){
+  .tag.look{left:15%}
+  .tag.click{left:85%}
+}
+@media(max-width:800px){
+  header{font-size:clamp(13px,2.07vw,16px)}
+  .tag.look{left:12%}
+  .tag.click{left:87%}
+}
+@media(max-aspect-ratio:10/11),(max-width:640px) and (orientation:portrait){
+  #home .tag{font-size:clamp(12px,2.6vw,18px)}
+  .tag.look{left:14%;top:calc(var(--cy) + var(--book) * .37 + clamp(38px,8vw,62px))}
+  .tag.click{left:87%;top:calc(var(--cy) - var(--book) * .37 - clamp(33px,7vw,54px))}
+  /* Keep the 700 × 300 title between the navigation and the folder. */
+  .greeting{
+    --title-start:calc(var(--nav-top) + var(--nav-h) + 3.6svh);
+    --title-end:calc(var(--cy) - .40 * var(--book) - 5.3svh);
+    width:min(88vw,(var(--title-end) - var(--title-start)) * 7 / 3);
+    top:var(--title-end);
+    transform:translate(-50%,-100%)
+  }
+  header{font-size:clamp(13px,2.5vw,18px)}
+}
+@media(max-height:570px) and (orientation:landscape){
+  header{font-size:clamp(12px,3.2svh,15px)}
+  .tag.look{left:17%}.tag.click{left:82%}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand:is(:hover,:focus-visible) :is(.q,.accent){animation:none}
+  .greeting svg > .subline{transition-delay:0s}
+  #loader svg{width:80px}
+}
+
+@media(min-width:801px) and (min-aspect-ratio:3/2){
+  nav button{position:relative;right:calc(9 * var(--u))}
+  nav button,#contact{padding-top:calc(5 * var(--u))}
+}
+@media(hover:hover){
+  #open-film:hover::after{content:"";position:absolute;inset:-12% -6% -24%}
+}
+#play-hint,#play-hint.visible{scale:1;transition:opacity .13s}
+#open-film.over-detail{cursor:pointer}
+#theatre.active + #play-hint{opacity:0;transition:none}
+#theatre:not(.active) #shade{visibility:hidden}
+#home .brand{transition:none}
+#buffering{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;border-radius:25px;padding:10px 16px;background:#151515cc;color:#fff;white-space:nowrap;pointer-events:none}
+#screen[inert] #buffering{display:none}
+#screen:has(#buffering:not([hidden])) #center-play{visibility:hidden}
+
+#reader {
+  --bar: 62px;
+  --inset: 16px;
+  --diameter: 38px;
+  --bounds: min(93vw, 1500px, 100vw - 2 * (var(--safe-side) + 9px));
+  --top-gap: max(5dvh, var(--safe-top) + 12px);
+  --bottom-gap: max(5dvh, var(--safe-bottom) + 10px);
+  --available: calc(100dvh - var(--top-gap) - var(--bottom-gap));
+  --height: var(--available);
+  position: fixed;
+  inset: var(--top-gap) 0 var(--bottom-gap);
+  width: min(var(--bounds), max(590px, (var(--height) - var(--bar) - 2 * var(--inset)) * 16 / 9 + 2 * var(--inset)));
+  height: var(--height);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+#reader[data-doc="resume"] {
+  --height: min(var(--available), calc((var(--bounds) - 2 * var(--inset)) * 2400 / 1697 + var(--bar) + 2 * var(--inset)));
+  width: min(var(--bounds), max(520px, (var(--height) - var(--bar)) * .8));
+}
+#reader::backdrop {
+  background: rgba(13, 13, 16, .76);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: reader-shade .24s both;
+}
+#reader .paper-window {
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f2f2f3;
+  box-shadow: 0 22px 100px #0005, 0 5px 16px #0002;
+  animation: reader-in .38s var(--out);
+}
+#reader.is-closing .paper-window { animation: reader-out .18s ease-in both }
+#reader.is-closing::backdrop { animation: reader-shade-out .18s ease-in both }
+@keyframes reader-in { from { opacity: 0; transform: translateY(18px) scale(.975) } }
+@keyframes reader-out { to { opacity: 0; transform: translateY(9px) scale(.986) } }
+@keyframes reader-shade { from { opacity: 0 } }
+@keyframes reader-shade-out { to { opacity: 0 } }
+
+#reader .doc-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 14px 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #0000000c;
+  user-select: none;
+}
+#doc-title {
+  white-space: nowrap;
+  font: 600 17px/1.3 -apple-system, "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+#reader :is(.paging, .doc-actions, .save) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#reader .doc-actions { grid-column: 3; justify-self: end }
+#reader :is(button, .save) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  transition: background-color .18s, transform .2s var(--out);
+}
+#reader .save {
+  width: auto;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #101011;
+  white-space: nowrap;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+#reader :focus-visible { outline-offset: 1px; outline-width: 2px }
+#reader button:disabled { opacity: .22; cursor: default }
+#reader .icon { width: 19px; height: 19px }
+#reader .save .icon { width: 16px; height: 16px }
+#reader #prev .icon { transform: rotate(180deg) }
+#reader #zoom[aria-pressed="true"] #plus { display: none }
+#reader #close-doc { background: #f0f0f2 }
+#page-number {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 3.8em;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  #reader button:hover:enabled { background: #f2f2f4 }
+  #reader #close-doc:hover { background: #e6e6e8 }
+  #reader .save:hover { background: #303033 }
+}
+#reader :is(button:enabled, .save):active { transform: scale(.94) }
+
+#reader .pages {
+  position: relative;
+  min-width: 0;
+  container-type: size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #0003 transparent;
+  padding: var(--inset);
+}
+#reader .pages:focus-visible { outline: none }
+#reader .pages img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin-inline: auto;
+  background-color: white;
+  box-shadow: 0 2px 6px #0000000d, 0 0 0 1px #00000008;
+  color: #67676c;
+  user-select: none;
+}
+#reader .pages img + img { margin-top: var(--inset) }
+#reader[data-doc="resume"] .pages:not(.is-zoomed) img { width: min(100%, 70.7083cqh) }
+#reader .pages.is-zoomed img { width: max(142%, min(210%, 1220px)) }
+
+@media (max-width: 760px), (max-height: 480px) {
+  #reader {
+    --bar: 56px;
+    --bounds: min(95vw, 100vw - 2 * (var(--safe-side) + 9px));
+    --inset: 8px;
+    --top-gap: max(3.5dvh, var(--safe-top) + 12px);
+    --bottom-gap: max(3.5dvh, var(--safe-bottom) + 10px);
+  }
+  #reader .paper-window { border-radius: 16px }
+  #reader .doc-bar { display: flex; justify-content: space-between; padding: 0 9px 0 14px }
+  #doc-title { font-size: 15px }
+  #reader .doc-actions { gap: 5px }
+  #reader .paging { gap: 0 }
+  #reader .save { padding-inline: 13px; gap: 6px }
+}
+@media (max-width: 470px) {
+  #reader { --diameter: 36px }
+  #reader .save .icon { display: none }
+  #reader .save { padding-inline: 12px; font-size: 13px }
+  #reader .doc-actions { gap: 4px }
+  #page-number { min-width: 3.4em; font-size: 13px }
+}
+@media (max-width: 360px) {
+  #reader { --diameter: 32px }
+  #reader .doc-bar { padding-inline: 8px }
+  #reader .save { padding-inline: 9px }
+  #reader .doc-actions { gap: 2px }
+  #doc-title { font-size: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reader[open]::backdrop, #reader[open] .paper-window { animation: none }
+  #reader :is(button, .save) { transition: none }
+}
+
+</style>
+</head>
+<body>
+<div id="loader" aria-label="正在加载作品集" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <svg viewBox="-64 -64 128 128" aria-hidden="true"><g id="orbits"><circle cx="0" cy="0" r="19"/></g></svg>
+  <span>0%</span>
+</div>
+<noscript><style>#loader{display:none}</style>请启用 JavaScript 浏览作品集。</noscript>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.8 4.5c0-1.32 1.25-2.08 2.38-1.39l12 7.49c1.09.68 1.09 2.12 0 2.8l-12 7.49c-1.13.69-2.38-.07-2.38-1.39z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.4" stroke-linecap="butt" d="M7 3v18M17 3v18"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 4.5a10.6 10.6 0 0 1 0 15"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16.5 9l5.5 6m0-6-5.5 6"/></symbol>
+    <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="restore" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </defs>
+</svg>
+
+<main id="home" inert>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="./" aria-label="全振烽作品集首页"><img class="uan" width="1222" height="375" src="./quan.png" alt="QUAN">
+      <img class="q" width="1222" height="375" src="./quan.png" alt="">
+      <i class="accent" aria-hidden="true"></i></a>
+    <nav aria-label="PDF 文档">
+      <button data-doc="portfolio" aria-haspopup="dialog">作品集</button>
+      <button data-doc="resume" aria-haspopup="dialog">个人简介</button>
+    </nav>
+    <div class="contact">
+      <button id="contact" aria-expanded="false" aria-controls="details">联系我</button>
+      <section id="details" inert aria-label="联系方式">
+        <div class="wechat">
+          <img src="./wechat.png" alt="全振烽的微信个人二维码">
+          <p>扫码添加微信</p>
+        </div>
+        <div class="number">
+          <a href="tel:15889960493" aria-label="拨打电话 15889960493">158 8996 0493</a>
+          <button id="copy-phone" aria-label="复制手机号" title="复制手机号"><svg class="icon"><use href="#copy"/></svg></button>
+        </div>
+        <span id="copy-note" role="status"></span>
+      </section>
+    </div>
+  </header>
+
+  <h1 class="greeting" lang="en" aria-label="Hello~ Welcome to Quan’s portfolio website.">
+    <svg viewBox="0 0 1312 180" aria-hidden="true" class="wide">
+      <text x="517" y="63" class="hello" textLength="213" lengthAdjust="spacingAndGlyphs">Hello</text>
+      <text x="728" y="63" class="tilde welcome">~</text>
+      <text x="4" y="153" class="subline welcome" textLength="1305" lengthAdjust="spacingAndGlyphs">Welcome to Quan’s portfolio website.</text>
+    </svg>
+    <svg viewBox="0 0 700 300" class="narrow" aria-hidden="true">
+      <text x="350" y="78" text-anchor="middle" class="hello">Hello<tspan class="welcome tilde">~</tspan></text>
+      <text x="350" y="181" text-anchor="middle" class="subline welcome">Welcome to Quan’s</text>
+      <text x="350" y="260" text-anchor="middle" class="subline welcome">portfolio website.</text>
+    </svg>
+  </h1>
+  <button id="open-film" aria-label="打开文件夹，播放全振烽 2026 作品集视频" aria-haspopup="dialog"></button>
+  <div class="tag look" aria-hidden="true"><span>Look</span><svg viewBox="0 0 34 34"><path d="M30 15Q34 17 30 19L5 31Q1 33 3 28L7 17 3 6Q1 1 5 3Z"/></svg></div>
+  <div class="tag click" aria-hidden="true"><span>Click</span><svg viewBox="0 0 34 34"><path d="M30 15Q34 17 30 19L5 31Q1 33 3 28L7 17 3 6Q1 1 5 3Z"/></svg></div>
+  <footer>BY QUAN DESIGN</footer>
+</main>
+
+<div id="theatre">
+  <div id="shade"></div>
+  <div class="stage">
+    <div class="shadow"></div>
+    <div class="fall"><div class="rig">
+      <div class="spine" aria-hidden="true">
+        <svg class="plate back" viewBox="0 0 569 422">
+          <defs>
+            <clipPath id="back-cut"><path d="M4 75 336 61Q351 61 358 43C364 23 373 13 395 12L500 8C537 6 528 46 558 49L568 384Q569 399 555 401L29 421Q16 421 15 408Z"/></clipPath>
+            <linearGradient id="inside" x2="0" y2="1">
+              <stop stop-color="#6e3b1c" stop-opacity=".38"/><stop offset=".85" stop-color="#34170c" stop-opacity=".68"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#back-cut)">
+            <image href="./kraft.png" x="-45" y="-290" width="660" height="770" preserveAspectRatio="none"/>
+            <rect width="569" height="422" fill="url(#inside)"/>
+            <path fill="none" d="M4 75 336 61Q351 61 358 43C364 23 373 13 395 12L500 8C537 6 528 46 558 49L568 384Q569 399 555 401L29 421Q16 421 15 408Z" stroke="#482713" stroke-width="4"/>
+            <path d="M7 77 336 63Q353 63 360 43C367 23 375 15 395 14L500 10C536 8 526 47 556 51" stroke="#f9cf9b" stroke-width="1" fill="none"/>
+          </g>
+        </svg>
+        <div class="work"><img src="./xingtu.webp" alt="巨量星图"></div>
+        <div class="work"><img src="./hivework.webp" alt="HiveWork"></div>
+        <div class="hinge">
+          <!-- Map the supplied art to its own planes, using the coordinates of the design. -->
+          <svg viewBox="637 399 610 440" class="plate cover">
+            <defs>
+              <path id="cut" d="M638 487L659 484Q670 452 697 451L804 444C834 444 826 488 858 485L1204 466Q1212 465 1213 473L1237 794Q1238 807 1224 808L675 832Q663 832 662 819L648 633Z"/>
+              <clipPath id="trim"><use href="#cut"/></clipPath>
+              <clipPath id="photo-cut"><path d="M638 486L761 471L781 616L655 633Z"/></clipPath>
+              <clipPath id="note-cut"><path d="M1070 574L1182 552L1194 624L1083 648Z"/></clipPath>
+              <linearGradient id="paper-light" x2="1" y2=".4"><stop stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#66321b" stop-opacity=".17"/></linearGradient>
+            </defs>
+            <use href="#cut" transform="translate(2 2)" fill="#854f29"/>
+            <g clip-path="url(#trim)">
+              <image href="./cover-v2.jpg" width="1920" height="1080"/>
+              <!-- Bare kraft under the raised edges, sampled from the original paper layer. -->
+              <g clip-path="url(#photo-cut)">
+                <image href="./kraft.png" x="574" y="240" width="639" height="474"/>
+              </g>
+              <g clip-path="url(#note-cut)">
+                <image href="./kraft.png" x="754" y="307" width="639" height="474"/>
+              </g>
+              <use href="#cut" fill="url(#paper-light)" id="light"/>
+            </g>
+          </svg>
+          <svg viewBox="637 399 610 440" class="plate loose photo">
+            <image clip-path="url(#photo-cut)" href="./cover-v2.jpg" width="1920" height="1080"/>
+          </svg>
+          <svg viewBox="637 399 610 440" class="plate loose note">
+            <image clip-path="url(#note-cut)" href="./cover-v2.jpg" width="1920" height="1080"/>
+          </svg>
+          <svg viewBox="637 399 610 440" class="plate metal">
+            <defs>
+              <clipPath id="hardware">
+                <path d="M710 450Q709 436 720 433Q733 430 737 448L752 512Q755 522 744 525Q734 527 731 515L719 467Q718 463 722 465L734 513Q737 524 744 522Q752 520 749 512L734 448Q731 433 721 436Q713 437 713 449Z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M1040 491L1041 474Q1042 462 1054 464L1073 468Q1084 471 1086 460L1090 447L1087 445L1088 440L1094 441L1096 431A22.4 22.4 0 1 1 1134 437L1131 453L1135 454L1134 460L1129 459L1126 474Q1125 484 1137 486L1152 489Q1165 491 1159 505L1154 518ZM1123 422a6 6 0 1 0-12 0 6 6 0 1 0 12 0"/>
+              </clipPath>
+              <linearGradient id="flare"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".62"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g clip-path="url(#hardware)">
+              <image href="./cover-v2.jpg" width="1920" height="1080"/>
+              <rect id="glint" x="1080" y="390" width="44" height="150" fill="url(#flare)" transform="translate(143) skewX(-18)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="sheet">
+        <div class="work" aria-hidden="true"><img src="./portfolio-5.webp" alt="抖音精选"></div>
+        <section id="screen" aria-label="2026 视觉设计作品集短片" inert>
+          <video playsinline webkit-playsinline preload="none" poster="./first.png" tabindex="-1" aria-label="全振烽作品集视频">
+            <source src="./reel.mp4" type="video/mp4">
+          </video>
+          <span id="buffering" hidden role="status">视频加载中…</span>
+          <button id="center-play" aria-label="播放"><svg class="icon"><use href="#play"/></svg></button>
+          <div class="controls">
+            <button id="toggle" aria-label="播放" title="播放或暂停 (空格)"><svg class="icon"><use href="#play"/></svg></button>
+            <span class="timer"><time id="clock">00:00</time> <span>/</span> <time id="total">02:38</time></span>
+            <input id="seek" aria-label="播放进度" type="range" min="0" max="158" value="0" step=".05">
+            <button id="sound" aria-label="静音" title="静音 (M)"><svg class="icon"><use href="#volume"/></svg></button>
+            <button id="expand" aria-label="全屏" title="全屏 (F)"><svg class="icon"><use href="#fullscreen"/></svg></button>
+          </div>
+          <a id="media-error" href="./reel.mp4" hidden>在新窗口播放原片</a>
+        </section>
+      </div>
+    </div>
+  </div>
+  </div>
+  <button class="round" id="close-film" aria-label="关闭视频"><svg class="icon"><use href="#x"/></svg></button>
+</div>
+<div id="play-hint" aria-hidden="true"><svg class="icon"><use href="#play"/></svg></div>
+
+<dialog id="reader" aria-labelledby="doc-title">
+  <div class="paper-window">
+    <div class="doc-bar">
+      <h2 id="doc-title"></h2>
+      <div class="paging" aria-label="翻页">
+        <button id="prev" aria-label="上一页"><svg class="icon"><use href="#arrow"/></svg></button>
+        <output id="page-number"></output>
+        <button id="next" aria-label="下一页"><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="doc-actions">
+        <button id="zoom" aria-label="放大页面" title="调整页面大小"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.25" cy="10.25" r="7.25"/><path d="m16 16 5.2 5.2M7 10.25h6.5"/><path id="plus" d="M10.25 7v6.5"/></svg></button>
+        <a class="save" download><svg class="icon"><use href="#download"/></svg>下载 PDF</a>
+        <button id="close-doc" class="round" aria-label="关闭文档"><svg class="icon"><use href="#x"/></svg></button>
+      </div>
+    </div>
+    <div class="pages" tabindex="0" aria-label="PDF 预览"></div>
+  </div>
+</dialog>
+<script type="module">
+const {makeDots, intro}=(()=>{
+const q = s => document.querySelector(s)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const root = document.documentElement
+const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms))
+const smooth = v => {v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+
+// Seven balls orbit in a tilting plane, then coalesce. The progress follows
+// the slower of the entrance sequence and the real first-paint assets.
+async function load() {
+  const loader=q('#loader'), label=loader.querySelector('span')
+  const orbits=q('#orbits'), start=performance.now()
+  const balls=Array.from({length:7},()=>orbits.firstElementChild.cloneNode())
+  orbits.replaceChildren(...balls)
+  const length=reduced.matches?180:2110
+  const images=['cover-v2.jpg','kraft.png','quan.png']
+  const tasks=images.map(src=>{
+    const img=new Image()
+    img.src='./'+src
+    return img.decode()
+  })
+  for(const name of ['QuanBold','QuanLight','LanMedium']) tasks.push(document.fonts.load('20px '+name,name==='LanMedium'?'作品集':'Hello'))
+  // A stalled connection must never hold the navigation behind the loader.
+  let loaded=0,last=-1
+  tasks.forEach(job=>job.then(()=>loaded++,()=>loaded++))
+  await new Promise(resolve=>{
+    function draw(now){
+      const s=(now-start)/length
+      const timeout=smooth((now-start-length)/(reduced.matches?250:1200))
+      const p=Math.min(1,s,Math.max(timeout,.2+.8*loaded/tasks.length))
+      const percent=Math.floor(p*100)
+      if(percent!==last){
+        label.textContent=percent+'%'
+        loader.setAttribute('aria-valuenow',percent)
+        last=percent
+      }
+      const spread=reduced.matches?0:smooth((p-.035)/.21)*(1-smooth((p-.78)/.17))
+      const turn=s*5.9+smooth((s-.34)/.4)*2
+      const inclination=.18+1.88*smooth((s-.24)/.22)-2.06*smooth((s-.5)/.24)
+      const a=Math.sin(s*6)*.54
+      balls.forEach((ball,i)=>{
+        const theta=turn+i*Math.PI*2/balls.length
+        const z=Math.sin(theta)*Math.sin(inclination)
+        const radius=spread*39
+        const x=Math.cos(theta)*radius, y=Math.sin(theta)*radius*Math.cos(inclination)
+        ball.setAttribute('cx',x*Math.cos(a)-y*Math.sin(a))
+        ball.setAttribute('cy',y*Math.cos(a)+x*Math.sin(a))
+        ball.setAttribute('r',18.2*(1-spread)+spread*(9.2+3.8*z+1.7*Math.cos(theta+s*5)))
+      })
+      if(percent===100)return resolve()
+      requestAnimationFrame(draw)
+    }
+    requestAnimationFrame(draw)
+  })
+  await sleep(reduced.matches?0:110)
+  loader.classList.add('done')
+  setTimeout(()=>loader.remove(),340)
+}
+
+async function intro(){
+  await load()
+  root.classList.remove('loading')
+  if(!reduced.matches){
+    const fall=q('.fall')
+    const distance=q('.stage').getBoundingClientRect().bottom+80
+    const land=fall.animate([
+      {transform:'translateY(-'+distance+'px) rotate(7deg)',offset:0,easing:'cubic-bezier(.46,0,.79,.43)'},
+      {transform:'translateY(1.8%) rotate(-2.3deg) scale(1.035,.948)',offset:.48,easing:'cubic-bezier(.2,.74,.4,1)'},
+      {transform:'translateY(-11%) rotate(1.75deg) scale(.992,1.014)',offset:.66,easing:'cubic-bezier(.6,0,1,.6)'},
+      {transform:'translateY(.6%) rotate(-.7deg) scale(1.012,.984)',offset:.805,easing:'ease-out'},
+      {transform:'translateY(-2.2%) rotate(.4deg)',offset:.89,easing:'ease-in-out'},
+      {transform:'none',offset:1}
+    ],{duration:960})
+    q('.shadow').animate([{opacity:0},{opacity:.08,offset:.29},{opacity:1,offset:.48},{opacity:.6,offset:.66},{opacity:1}],960)
+    await land.finished
+  }
+  root.classList.add('introduced')
+  q('#home').inert=false
+}
+
+// Only repaint around moving dots. Each grid point holds its own fading radius.
+function makeDots(){
+  const canvas=q('#dots'), ctx=canvas.getContext('2d')
+  const grid=new Map()
+  const peakScale=3.15*.7
+  let step,r,w,h,raf=0,last
+  function draw(x,y,radius){
+    ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI);ctx.fill()
+  }
+  function layout(){
+    w=canvas.clientWidth;h=canvas.clientHeight
+    const dpr=Math.min(2,devicePixelRatio||1)
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+    step=Math.max(14,Math.min(34,Math.min(w/1920,h/1080)*24.2))
+    if(w/h<.91)step=Math.max(15,Math.min(20,w*.027))
+    r=step*.084
+    ctx.scale(dpr,dpr);ctx.fillStyle='#dcdcdc'
+    grid.clear();last=null
+    for(let j=0;j*step<h;j++)for(let i=0;i*step<w;i++)draw((i+.94)*step,(j+.45)*step,r)
+  }
+  function render(now){
+    raf=0
+    const half=step*.43
+    for(const [key,pt] of grid){
+      const strength=pt.force*(1-smooth((now-pt.time)/660))
+      ctx.clearRect(pt.x-half,pt.y-half,half*2,half*2)
+      draw(pt.x,pt.y,r*(1+(peakScale-1)*strength))
+      if(strength<=.001)grid.delete(key)
+    }
+    if(grid.size)raf=requestAnimationFrame(render)
+  }
+  function stroke(px,py,now){
+    const col=Math.round(px/step-.94),row=Math.round(py/step-.45)
+    for(let i=col-4;i<=col+4;i++)for(let j=row-4;j<=row+4;j++){
+      if(i<0||j<0)continue
+      const x=(i+.94)*step,y=(j+.45)*step,d=((x-px)**2+(y-py)**2)/(step*step*6.5)
+      if(d>2.4)continue
+      const force=Math.exp(-d)*(1-smooth((d-1.6)/.8))
+      const key=i+10000*j,prev=grid.get(key)
+      if(!prev||force>prev.force*(1-smooth((now-prev.time)/660)))grid.set(key,{x,y,force,time:now})
+    }
+  }
+  document.addEventListener('pointermove',event=>{
+    if(reduced.matches||event.pointerType==='touch'||!event.target.matches('#home,footer')){
+      last=null;return
+    }
+    const x=event.clientX,y=event.clientY,now=performance.now()
+    if(last&&now-last.time<100){
+      const count=Math.min(30,Math.ceil(Math.hypot(x-last.x,y-last.y)/step))
+      for(let i=1;i<count;i++)stroke(last.x+(x-last.x)*i/count,last.y+(y-last.y)*i/count,now)
+    }
+    stroke(x,y,now)
+    last={x,y,time:now}
+    if(!raf)raf=requestAnimationFrame(render)
+  },{passive:true})
+  new ResizeObserver(layout).observe(canvas)
+  layout()
+}
+
+return {makeDots, intro}})();
+const {createFolder}=(()=>{
+// Shared 3D perspective. Local positions use the cover's 610 × 440 artboard.
+const q = s => document.querySelector(s)
+const media = matchMedia('(prefers-reduced-motion: reduce)')
+const clamp = v => Math.max(0, Math.min(1, v))
+const mix = (a,b,n) => a+(b-a)*n
+const phase = (n,a,b) => clamp((n-a)/(b-a))
+function smooth(n,a,b) {
+  const t=phase(n,a,b)
+  return t*t*(3-2*t)
+}
+
+function createFolder({onLand,onReturn}) {
+  const home=q('#home'),trigger=q('#open-film'), stage=q('.stage'), rig=q('.rig'), spine=q('.spine')
+  const shadow=q('.shadow'), hinge=q('.hinge'), sheet=q('.sheet'), works=[...qAll('.spine .work')]
+  const print=sheet.querySelector('.work img'), screen=q('#screen'), greeting=q('.greeting')
+  const shade=q('#shade'),light=q('#light'),glint=q('#glint'), hint=q('#play-hint')
+  const photo=q('.photo'),note=q('.note')
+  const tags=[...qAll('.tag')].map(el=>({el,arrow:el.querySelector('svg')}))
+  const reader=q('#reader')
+  let rect,unit,centerX,centerY,scale,clearance,hintTop,hintBottom
+  let frame=0,previous=0,t=0,direction=0,hovering=false,down=false
+  let mx=0,my=0,x=0,y=0,lift=0,press=0,idle=0
+
+  function measure(){
+    rect=stage.getBoundingClientRect()
+    unit=rect.width/610
+    centerX=innerWidth/2-rect.left-rect.width/2
+    centerY=innerHeight/2-rect.top-rect.height/2
+    scale=554*unit/parseFloat(getComputedStyle(sheet).width)
+    // Leave the heading in place. Borrow space below the folder only on short layouts.
+    const textBottom=greeting.getBoundingClientRect().bottom
+    clearance=Math.max(0,80-(rect.top-textBottom)/unit)
+    const radius=hint.offsetWidth/2
+    hintTop=textBottom+radius
+    hintBottom=q('footer').getBoundingClientRect().top-radius
+    tags.forEach(tag=>{
+      tag.x=rect.left+rect.width/2-tag.el.offsetLeft
+      tag.y=rect.top+rect.height/2-tag.el.offsetTop
+      tag.distance=tag.el.offsetWidth*.76
+    })
+    placePaper(t,lift)
+    wake()
+  }
+
+  function floatTags(seconds,rise){
+    tags.forEach(({el,arrow,x,y,distance},i)=>{
+      const narrow=innerWidth/innerHeight<.91
+      const dx=Math.sin(seconds*.91+i*2.12)*distance*(narrow ? .18 : .24)
+      const dy=Math.sin(seconds*1.37+i*2.45)*distance*(narrow ? .285 : .39)
+      const angle=Math.atan2(y+rise-dy,x-dx)
+      el.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0)'
+      arrow.style.transform='translate(-50%,-50%) rotate('+angle+'rad) translateX('+distance+'px)'
+    })
+  }
+
+  function placePaper(p,peek){
+    // The first print flies out of the pocket and dissolves into the film.
+    const pull=smooth(p,.125,.52)
+    const settle=smooth(p,.46,.96)
+    const arc=Math.sin(Math.PI*pull), flex=Math.sin(Math.PI*settle)
+    const peak=Math.min(297*unit,innerHeight*.237)
+    const px=mix((-6-32*peek*(1-pull)-29*pull)*unit,centerX,settle)-arc*11*unit
+    const py=mix((-19-44*peek*(1-pull))*unit-peak*pull,centerY,settle)-flex*16*unit
+    const rz=mix(-2.35+6.5*peek*(1-pull)-4.3*pull,0,settle)+2*flex
+    const size=mix(scale*(1+.035*pull),1,smooth(p,.46,.96))
+    // Stay parallel to the stack until the bottom edge clears the other prints.
+    const rx=-4*arc+flex*6, ry=arc*1.5-5*flex
+    const z=unit*(flex*28+arc*22)
+    sheet.style.transform='translate(-50%,-50%) translate3d('+px+'px,'+py+'px,'+z+'px) rotateZ('+rz+'deg) rotateY('+ry+'deg) rotateX('+rx+'deg) scale('+size+')'
+    print.style.transform='translateY('+(14*(1-peek)*(1-pull))+'%)'
+    screen.style.opacity=smooth(p,.7,.95)
+    const floating=smooth(p,.28,.7)
+    sheet.style.boxShadow='0 0 0 1px #aaa39a70,0 '+(floating*26)+'px '+(floating*86+1)+'px rgba(0,0,0,'+(.1+floating*.26)+')'
+    shade.style.opacity=smooth(p,.16,.72)
+  }
+  function fold(peek){
+    const open=smooth(t,.005,.415)
+    const drop=smooth(t,.22,.82)
+    const retreat=(innerHeight-rect.top+145*unit)*drop
+    spine.style.transform='translate3d(0,'+retreat+'px,'+(-28*unit*drop)+'px) rotateZ('+(drop*5)+'deg)'
+    const hingeAngle=-(68*open+23*peek*(1-open))
+    hinge.style.transform='translateZ('+(unit*4)+'px) rotateZ(-2.5deg) rotateX('+hingeAngle+'deg) rotateZ(2.5deg)'
+    hinge.style.filter=open?'brightness('+(1-open*.32)+')':''
+    spine.style.visibility=t>=.84?'hidden':''
+    const reach=peek*(1-smooth(t,.24,.61))+.96*smooth(t,.025,.26)*(1-peek)*(1-drop)
+    works.forEach((piece,i)=>{
+      const amount=smooth(reach,i*.085,1)
+      const dx=(-8+i*42*amount)*unit
+      const dy=(-24-i*4-[88,73][i]*amount)*unit
+      const angle=mix(-2.35-i*.48,[-1.8,-9][i],amount)
+      piece.style.transform='translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,'+((-10-i*5)*unit)+'px) rotateZ('+angle+'deg)'
+      piece.firstElementChild.style.transform='translateY('+(14*(1-amount))+'%)'
+    })
+    placePaper(t,reach)
+  }
+
+  // The clip pins the photograph near its top-right corner. The note hinges
+  // on its adhesive strip. A nearby pointer pulls that particular edge higher.
+  function liftEdges(){
+    const f=lift*(1-smooth(t,0,.28))
+    const near=(px,py)=>1-smooth(Math.hypot(x-px,y-py),.1,.67)
+    const offset=2*clearance*lift/440
+    const a=f*(.44+.56*near(-.75,-.25+offset))
+    const b=f*(.44+.56*near(.62,.02+offset))
+    photo.style.transform='translateZ('+(.6*unit)+'px) rotateZ(-7deg) rotateX('+(a*11)+'deg) rotateY('+(a*4)+'deg) rotateZ(7deg)'
+    note.style.transform='translateZ('+(.6*unit)+'px) rotateZ(-11deg) rotateX('+(b*19)+'deg) rotateY('+(-b*3)+'deg) rotateZ(11deg)'
+    photo.style.filter=a?'drop-shadow('+2*a*unit+'px '+8*a*unit+'px '+6*a*unit+'px #2b11075c)':'none'
+    note.style.filter=b?'drop-shadow('+2*b*unit+'px '+7*b*unit+'px '+5*b*unit+'px #2b11076b)':'none'
+  }
+
+  let lastPeek=-1
+  function position(dt){
+    const reduced=media.matches
+    const settle=1-smooth(t,0,.32)
+    const response=1-Math.exp(-dt*(hovering?12:9))
+    const follow=hovering&&!reduced?1:0
+    x=mix(x,mx*follow,response)
+    y=mix(y,my*follow,response)
+    // Freeze the existing separation at click so the lid continues from its hover pose.
+    if(!direction)lift=mix(lift,follow,1-Math.exp(-dt*8))
+    else if(direction<0)lift=mix(lift,0,1-Math.exp(-dt*11))
+    if(Math.abs(lift-follow)<.0004&&!direction)lift=follow
+    press=mix(press,down&&!reduced?1:0,1-Math.exp(-dt*24))
+    idle+=dt
+    const floating=reduced?0:1-lift
+    const tip=(y*13+Math.sin(idle*1.32)*1.7*floating)*settle
+    const angle=(-x*17+Math.sin(idle*.94)*3.7*floating)*settle
+    const roll=(x*1.95+Math.sin(idle*.8)*.48*floating)*settle
+    const spread=lift+(1-lift)*smooth(t,.025,.22)
+    const slide=clearance*spread*unit*(1-smooth(t,.22,.56))
+    const rise=slide+(Math.sin(idle*1.6)*3.2*floating+5*press)*unit*settle
+    const mag=1-(.02*lift+.038*press)*settle-.019*Math.sin(phase(t,0,.19)*Math.PI)
+    rig.style.transform='translate3d(0,'+rise+'px,0) rotateX('+tip+'deg) rotateY('+angle+'deg) rotateZ('+roll+'deg) scale('+mag+')'
+    shadow.style.transform='translate('+(-angle*1.7*unit)+'px,'+(slide+(3*lift-tip*.45)*unit)+'px) rotate('+(-2+roll)+'deg) scaleX('+(1-lift*.022)+')'
+    shadow.style.opacity=(1-.22*lift)*(1-smooth(t,0,.3))
+    glint.setAttribute('x',1076+angle*4+tip*1.5)
+    glint.style.opacity=.14+.65*lift
+    light.style.opacity=clamp(.14+angle*.031+tip*.017)
+    if(lift||lastPeek!==lift||direction)liftEdges()
+    if(direction||t>0||lift!==lastPeek){fold(lift);lastPeek=lift}
+    if(t===0)floatTags(reduced?0:idle,rise)
+  }
+  function tick(now) {
+    frame=0
+    const dt=Math.max(.001,Math.min(.05,(now-previous)*.001))
+    previous=now
+    if(direction)t=media.matches?(direction>0?1:0):clamp(t+dt*direction/(direction>0?1.31:.89))
+    position(dt)
+    if(direction>0&&t===1){direction=0;lift=0;onLand();return}
+    if(direction<0&&t===0){direction=0;onReturn()}
+    if(direction||(!media.matches&&t===0&&!reader.open))wake()
+  }
+  function wake(){if(!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
+  function off(){
+    hovering=false
+    down=false
+    trigger.classList.remove('over-detail')
+    home.classList.remove('previewing')
+    hint.classList.remove('visible')
+  }
+  function move(e) {
+    if(t||direction||e.pointerType==='touch'||media.matches||home.inert)return
+    hovering=true
+    home.classList.add('previewing')
+    mx=clamp((e.clientX-rect.left)/rect.width)*2-1
+    my=clamp((e.clientY-rect.top)/rect.height)*2-1
+    // Leave the paper edges visible under the pointer, including their projected travel.
+    const localY=my-2*clearance/440
+    const detail=(mx<-.43&&localY<.33)||(mx>.34&&localY>-.49&&localY<.48)
+    const inBounds=e.clientY>=hintTop&&e.clientY<=hintBottom
+    const showHint=inBounds&&!detail
+    trigger.classList.toggle('over-detail',!showHint)
+    if(showHint)hint.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%)'
+    hint.classList.toggle('visible',showHint)
+    wake()
+  }
+  trigger.addEventListener('pointerenter',move)
+  trigger.addEventListener('pointermove',move)
+  trigger.addEventListener('pointerleave',off)
+  trigger.addEventListener('pointercancel',off)
+  trigger.addEventListener('pointerdown',()=>{down=true})
+  window.addEventListener('pointerup',()=>{down=false})
+  window.addEventListener('blur',off)
+  window.addEventListener('resize',measure)
+  media.addEventListener('change',()=>{off();x=y=lift=press=0;wake()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()})
+  reader.addEventListener('close',wake)
+  new ResizeObserver(()=>{lastPeek=-1;measure()}).observe(stage)
+  measure()
+  return {
+    open(){off();direction=1;previous=performance.now();wake()},
+    close(){direction=-1;previous=performance.now();wake()}
+  }
+}
+function qAll(selector){return document.querySelectorAll(selector)}
+
+return {createFolder}})();
+const {initReader}=(()=>{
+const documents = {
+  portfolio: {
+    name: '作品集',
+    size: '22 MB',
+    labels: [
+      '封面', '关于我', '目录', '活动视觉', '抖音精选', '巨量星图达人节', '冰雪漫游季',
+      '汽水音乐', '春日焕活新生', '大营养家', '美好物种', '活动视觉设计',
+      '品牌赛事', '抖音品牌赛事与澳门插画', '抖音联名信用卡', '市场活动',
+      'STRYTA 户外品牌设计', '巨星引力', '个人创作', '青苹果熊与 HiveWork',
+      '冲鸭', '阅读会插画', 'ENGINE TEAM 插画', '字体设计', '字体作品', '联系方式',
+    ],
+  },
+  resume: { name: '个人简介', size: '3.5 MB', labels: ['全振烽，个人简历与工作经历'] },
+};
+
+function initReader() {
+  const dialog = document.querySelector('#reader');
+  const find = selector => dialog.querySelector(selector);
+  const pages = find('.pages');
+  const paging = find('.paging');
+  const prev = find('#prev');
+  const next = find('#next');
+  const counter = find('#page-number');
+  const zoom = find('#zoom');
+  const download = find('.save');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let manifest, current = 0, renderId = 0;
+  let slides = [];
+
+  pages.autofocus = true;
+  pages.setAttribute('role', 'region');
+  paging.setAttribute('role', 'group');
+  counter.setAttribute('aria-atomic', 'true');
+
+  function setCurrent(index) {
+    current = index;
+    counter.value = `${index + 1} / ${slides.length}`;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+  }
+
+  // Every page reserves its exact height, even before its pixels arrive.
+  // A short slide and a ten-screen artboard can therefore share one scroller.
+  function updatePosition() {
+    if (slides.length < 2 || !dialog.open) return;
+    const y = pages.scrollTop + Math.min(pages.clientHeight / 3, slides[0].offsetHeight / 2);
+    let index = current;
+    if (pages.scrollTop + pages.clientHeight >= pages.scrollHeight - 1) {
+      index = slides.length - 1;
+    } else {
+      while (index > 0 && slides[index].offsetTop > y) --index;
+      while (index + 1 < slides.length && slides[index + 1].offsetTop <= y) ++index;
+    }
+    if (index !== current) setCurrent(index);
+  }
+
+  function jump(index) {
+    if (!slides[index]) return;
+    const top = slides[index].offsetTop - slides[0].offsetTop;
+    const near = Math.abs(pages.scrollTop - top) < pages.clientHeight * 1.5;
+    pages.scrollTo({ top, left: 0, behavior: !reduced.matches && near ? 'smooth' : 'instant' });
+  }
+
+  function setZoom(active) {
+    pages.classList.toggle('is-zoomed', active);
+    zoom.setAttribute('aria-pressed', String(active));
+    zoom.title = active ? '恢复原始大小' : '放大页面';
+    zoom.setAttribute('aria-label', zoom.title);
+  }
+
+  function toggleZoom(event) {
+    if (!slides.length) return;
+    const sheet = slides.includes(event?.target) ? event.target : slides[current];
+    const box = pages.getBoundingClientRect();
+    const point = event?.target === sheet;
+    const x = point ? event.clientX - box.left : pages.clientWidth / 2;
+    const y = point ? event.clientY - box.top : Math.min(pages.clientHeight, sheet.offsetHeight) / 2;
+    const u = (pages.scrollLeft + x - sheet.offsetLeft) / sheet.offsetWidth;
+    const v = (pages.scrollTop + y - sheet.offsetTop) / sheet.offsetHeight;
+    setZoom(!pages.classList.contains('is-zoomed'));
+    pages.scrollTo({
+      left: sheet.offsetLeft + u * sheet.offsetWidth - x,
+      top: sheet.offsetTop + v * sheet.offsetHeight - y,
+      behavior: 'instant',
+    });
+  }
+
+  async function openReader(key) {
+    const doc = documents[key];
+    if (dialog.open || !doc) return;
+    const id = ++renderId;
+    dialog.dataset.doc = key;
+    find('#doc-title').textContent = doc.name;
+    download.href = `./${key}.pdf`;
+    download.download = `全振烽-${doc.name}.pdf`;
+    download.title = `下载${doc.name} PDF（${doc.size}）`;
+    download.setAttribute('aria-label', download.title);
+    setZoom(false);
+    zoom.disabled = true;
+    paging.hidden = true;
+    pages.setAttribute('aria-busy', 'true');
+    dialog.showModal();
+    try {
+      manifest ??= {"resume":[[1697,2400]],"portfolio":[[1920,1080],[1920,1080],[1920,1080],[1920,1080],[1440,4030],[1440,6789],[1440,4293],[1440,5527],[1440,7658],[1440,3596],[1440,5457],[1440,5090],[1920,1080],[1440,2778],[1440,3472],[1920,1080],[1440,12885],[1440,8904],[1920,1080],[1440,14442],[1440,7426],[1440,2609],[1440,2618],[1920,1080],[1440,3132],[1920,1080]]};
+      if (id !== renderId) return;
+      slides = manifest[key].map(([width, height], i) => {
+        const img = new Image(width, height);
+        img.alt = `${doc.name}第 ${i + 1} 页，${doc.labels[i] || ''}`;
+        img.loading = i === 0 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        img.src = `./${key}-${i + 1}.${key === "portfolio" ? "webp" : "jpg"}`;
+        return img;
+      });
+      pages.replaceChildren(...slides);
+      paging.hidden = slides.length === 1;
+      zoom.disabled = false;
+      setCurrent(0);
+      pages.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      if (id === renderId) pages.textContent = '预览未能载入，请下载 PDF 查看。';
+    } finally {
+      if (id === renderId) pages.removeAttribute('aria-busy');
+    }
+  }
+
+  function closeReader() {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    ++renderId;
+    function finish() {
+      dialog.close();
+      dialog.classList.remove('is-closing');
+      pages.replaceChildren();
+      slides = [];
+    }
+    if (reduced.matches) return finish();
+    dialog.classList.add('is-closing');
+    const animation = find('.paper-window').getAnimations()
+      .find(a => a.animationName === 'reader-out');
+    if (animation) animation.finished.then(finish, finish);
+    else finish();
+  }
+
+  document.querySelectorAll('button[data-doc]').forEach(button => {
+    button.addEventListener('click', () => openReader(button.dataset.doc));
+  });
+  pages.addEventListener('scroll', updatePosition, { passive: true });
+  new ResizeObserver(updatePosition).observe(pages);
+  prev.addEventListener('click', () => jump(current - 1));
+  next.addEventListener('click', () => jump(current + 1));
+  zoom.addEventListener('click', toggleZoom);
+  pages.addEventListener('dblclick', toggleZoom);
+  find('#close-doc').addEventListener('click', closeReader);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeReader();
+  });
+  let pressOutside = false;
+  dialog.addEventListener('pointerdown', event => { pressOutside = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (pressOutside && event.target === dialog) closeReader();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || !slides.length) return;
+    const enlarged = pages.classList.contains('is-zoomed');
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowRight':
+        if (slides.length === 1 || (enlarged && event.target === pages)) return;
+        jump(current + (event.key === 'ArrowLeft' ? -1 : 1));
+        break;
+      case 'Home': jump(0); break;
+      case 'End': pages.scrollTop = pages.scrollHeight; break;
+      case '+':
+      case '=': if (!enlarged) toggleZoom(); break;
+      case '-':
+      case '0': if (enlarged) toggleZoom(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+}
+
+return {initReader}})();
+
+
+
+
+const q = selector => document.querySelector(selector)
+const contact=q('.contact'), contactButton=q('#contact'), details=q('#details')
+const copyButton=q('#copy-phone'), status=q('#copy-note')
+let copyTimer
+function setContact(open) {
+  details.inert=!open
+  contactButton.setAttribute('aria-expanded',String(open))
+}
+contactButton.onclick=()=>setContact(details.inert)
+document.addEventListener('pointerdown',e=>{if(!contact.contains(e.target))setContact(false)})
+document.addEventListener('focusin',e=>{if(!contact.contains(e.target))setContact(false)})
+copyButton.onclick=async()=>{
+  clearTimeout(copyTimer)
+  try{
+    await navigator.clipboard.writeText(q('.number a').getAttribute('href').slice(4))
+    status.textContent='手机号已复制'
+    copyButton.querySelector('use').setAttribute('href','#check')
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(q('.number a'))
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    status.textContent='请复制选中的号码'
+  }
+  copyTimer=setTimeout(()=>{
+    status.textContent=''
+    copyButton.querySelector('use').setAttribute('href','#copy')
+  },1800)
+}
+
+const home=q('#home'), theatre=q('#theatre'), trigger=q('#open-film'), exit=q('#close-film')
+const screen=q('#screen'), video=q('video'), timeline=q('#seek'), audio=q('#sound')
+const start=q('#center-play'), toggle=q('#toggle'), expand=q('#expand')
+const buffering=q('#buffering')
+let spinnerTimer
+function setBuffering(waiting){
+  clearTimeout(spinnerTimer)
+  if(!waiting)buffering.hidden=true
+  else spinnerTimer=setTimeout(()=>{
+    if(mode==='watching'&&video.readyState<3&&!video.error)buffering.hidden=false
+  },450)
+}
+const folder=createFolder({onLand,onReturn})
+let mode='home', hideTimer
+function controls() {
+  clearTimeout(hideTimer)
+  screen.classList.remove('quiet')
+  if(!video.paused)hideTimer=setTimeout(()=>screen.classList.add('quiet'),2300)
+}
+function icon(button,id,label) {
+  button.setAttribute('aria-label',label)
+  button.querySelector('use').setAttribute('href','#'+id)
+}
+function reflectVideo(){
+  const paused=video.paused||video.ended
+  screen.classList.toggle('paused',paused)
+  icon(toggle,paused?'play':'pause',paused?'播放':'暂停')
+  icon(audio,video.muted?'mute':'volume',video.muted?'取消静音':'静音')
+  if(paused||!screen.classList.contains("quiet"))controls()
+}
+function timestamp(s) {
+  return [Math.floor(s/60),Math.floor(s%60)].map(v=>String(v).padStart(2,'0')).join(':')
+}
+function syncTime(){
+  const duration=video.duration||158
+  q('#total').textContent=timestamp(duration)
+  q('#clock').textContent=timestamp(video.currentTime)
+  timeline.max=duration
+  timeline.value=video.currentTime
+  timeline.style.setProperty('--played',100*video.currentTime/duration+'%')
+  timeline.setAttribute('aria-valuetext',timestamp(video.currentTime)+' / '+timestamp(duration))
+}
+async function play(){
+  if(mode!=='watching')return
+  try{ await video.play() }catch(error){
+    if(mode!=='watching'||error.name==='AbortError')return
+    if(error.name==='NotAllowedError'&&!video.muted){
+      video.muted=true
+      try{await video.play()}catch{reflectVideo()}
+    }else reflectVideo()
+  }
+}
+function openFilm(){
+  if(mode!=='home')return
+  mode='opening'
+  setContact(false)
+  home.inert=true
+  theatre.setAttribute('role','dialog')
+  theatre.setAttribute('aria-modal','true')
+  theatre.setAttribute('aria-label','全振烽作品集视频')
+  theatre.classList.add('active')
+  requestAnimationFrame(()=>{if(mode==="opening")exit.focus({preventScroll:true})})
+  // Prime the decoder during the user gesture without sacrificing the opening frames.
+  video.preload='auto'
+  video.currentTime=0
+  if(video.readyState===0)video.load()
+  video.pause()
+  folder.open()
+}
+function onLand(){
+  mode='watching'
+  screen.inert=false
+  reflectVideo()
+  screen.classList.add("quiet")
+  setBuffering(video.readyState<3)
+  play()
+}
+function closeFilm(){
+  if(mode==='home'||mode==='closing')return
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  mode='closing'
+  setBuffering(false)
+  video.pause()
+  screen.inert=true
+  folder.close()
+}
+function onReturn(){
+  video.currentTime=0
+  mode='home'
+  theatre.classList.remove('active')
+  for(const key of ['role','aria-modal','aria-label'])theatre.removeAttribute(key)
+  home.inert=false
+  trigger.focus({preventScroll:true})
+}
+function togglePlay(){if(video.paused)play();else video.pause()}
+function full(){
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  else if(screen.requestFullscreen)screen.requestFullscreen().catch(()=>video.webkitEnterFullscreen?.())
+  else video.webkitEnterFullscreen?.()
+}
+document.addEventListener('fullscreenchange',()=>{
+  const on=!!document.fullscreenElement
+  icon(expand,on?'restore':'fullscreen',on?'退出全屏':'全屏')
+  controls()
+})
+trigger.onclick=openFilm
+q('#shade').onclick=exit.onclick=closeFilm
+toggle.onclick=start.onclick=video.onclick=togglePlay
+audio.onclick=()=>{video.muted=!video.muted}
+expand.onclick=full
+timeline.oninput=()=>{video.currentTime=Number(timeline.value);syncTime()}
+screen.onpointermove=screen.onpointerdown=screen.onfocusin=controls
+q('.controls').addEventListener('click',e=>{if(e.detail&&document.activeElement.closest('button'))document.activeElement.blur()})
+for(const evt of ['play','pause','ended','volumechange'])video.addEventListener(evt,reflectVideo)
+for(const evt of ['timeupdate','loadedmetadata','durationchange','seeked'])video.addEventListener(evt,syncTime)
+video.onwaiting=()=>setBuffering(true)
+for(const event of ['playing','canplay','pause','ended'])video.addEventListener(event,()=>setBuffering(false))
+video.onerror=()=>{setBuffering(false);start.hidden=true;q('#media-error').hidden=false}
+syncTime()
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||q('#reader').open)return
+  if(e.key==='Escape'&&!details.inert){setContact(false);contactButton.focus();return}
+  if(mode==='home')return
+  if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();closeFilm();return}
+  if(e.key==='Tab'){
+    const items=[...theatre.querySelectorAll('button,input,a')].filter(el=>!el.closest('[inert]')&&el.offsetWidth&&getComputedStyle(el).visibility!=='hidden')
+    if(items.length){
+      const index=items.indexOf(document.activeElement)
+      items[(index+(e.shiftKey?-1:1)+items.length)%items.length].focus()
+      e.preventDefault()
+    }
+    return
+  }
+  if(mode!=='watching')return
+  if(e.key===' '&&(e.target===exit||!e.target.closest('button'))){e.preventDefault();togglePlay()}
+  if(e.key.toLowerCase()==='m')audio.click()
+  if(e.key.toLowerCase()==='f')full()
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+    e.preventDefault()
+    video.currentTime=Math.max(0,Math.min(video.duration||158,video.currentTime+(e.key==='ArrowRight'?5:-5)))
+    controls()
+  }
+})
+initReader()
+makeDots()
+intro()
+
+</script>
+</body>
+</html>
